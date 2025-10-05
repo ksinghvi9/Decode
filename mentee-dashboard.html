@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentee Dashboard</title>
+    <link rel="stylesheet" href="dashboard_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+                <div class="dashboard-header">
+            <div class="welcome-section">
+                <h1>Welcome, Mentee!</h1>
+                <p class="subtitle">Find your perfect mentor and start learning today</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="new-question-btn">
+                    <i class="fas fa-plus"></i> Ask Question
+                </button>
+                <button onclick="firebase.auth().signOut().then(() => window.location.href = 'index.html')" 
+                        class="btn btn-outline">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-input-group">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="problem-search" placeholder="Search mentors, topics, or skills...">
+            </div>
+            <div class="skills-filter">
+                <h4>Popular Skills:</h4>
+                <div class="skill-tags">
+                    <label class="skill-tag">
+                        <input type="checkbox" name="skill-filter" value="React">
+                        <i class="fab fa-react"></i> React
+                    </label>
+                    <label class="skill-tag">
+                        <input type="checkbox" name="skill-filter" value="Python">
+                        <i class="fab fa-python"></i> Python
+                    </label>
+                    <label class="skill-tag">
+                        <input type="checkbox" name="skill-filter" value="JavaScript">
+                        <i class="fab fa-js"></i> JavaScript
+                    </label>
+                    <label class="skill-tag">
+                        <input type="checkbox" name="skill-filter" value="Node.js">
+                        <i class="fab fa-node-js"></i> Node.js
+                    </label>
+                    <label class="skill-tag">
+                        <input type="checkbox" name="skill-filter" value="DevOps">
+                        <i class="fab fa-aws"></i> DevOps
+                    </label>
+                    <label class="skill-tag">
+                        <input type="checkbox" name="skill-filter" value="Frontend">
+                        <i class="fas fa-code"></i> Frontend
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="main-content">
+                <section class="featured-mentors">
+                    <h2><i class="fas fa-star"></i> Top Mentors</h2>
+                    <div class="grid-container" id="mentor-grid">
+                        <p class="loading">Loading mentors...</p>
+                    </div>
+                </section>
+
+                <section class="featured-videos">
+                    <h2><i class="fas fa-play-circle"></i> Featured Videos</h2>
+                    <div class="grid-container" id="video-grid">
+                        <p class="loading">Loading videos...</p>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="dashboard-sidebar">
+                <div class="ai-chat-box">
+                    <div class="ai-chat-header">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI Assistant</h3>
+                    </div>
+                    <p>Get instant help with coding problems</p>
+                    <button class="btn btn-primary btn-block">
+                        <i class="fas fa-comment-dots"></i> Start Chat
+                    </button>
+                </div>
+
+                <div class="active-topics">
+                    <h3>Active Topics</h3>
+                    <div id="group-suggestion-area"></div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDRQBr3iR9oUkZNOVh_k9aP2xQxMo0oKYo",
+            authDomain: "elevate-baeb7.firebaseapp.com",
+            projectId: "elevate-baeb7",
+            storageBucket: "elevate-baeb7.firebasestorage.app",
+            messagingSenderId: "586172962469",
+            appId: "1:586172962469:web:26f9784f2050b96cbfdf4c"
+        };
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+    </script>
+    <script src="data.js"></script>
+    <script src="mentee-dashboard.js"></script>
+</body>
+</html>
